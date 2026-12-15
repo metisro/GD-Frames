@@ -1,0 +1,31 @@
+name: Package checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    timeout-minutes: 15
+    steps:
+      - name: Install build and test dependencies
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            ca-certificates git python3 gjs libglib2.0-bin util-linux \
+            gir1.2-gtk-3.0 gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-gmenu-3.0 \
+            gir1.2-gnomeautoar-0.1 gir1.2-gnomedesktop-3.0 gir1.2-gnomedesktop-4.0 \
+            gsettings-desktop-schemas nautilus-data
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and verify
+        run: |
+          python3 -B build.py
+          python3 -B tests/test_beta.py
+          sha256sum *.shell-extension.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gd-frames
+          path: '*.shell-extension.zip'
+          if-no-files-found: error

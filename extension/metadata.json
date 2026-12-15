@@ -1,0 +1,14 @@
+{
+  "uuid": "gdframes@metisro.github.io",
+  "name": "GD Frames",
+  "description": "Organize desktop files into movable, tabbed D-Frames without moving the files. Includes an adapted Desktop Icons NG (DING) desktop. Requires GNOME 50 on Wayland and Files (Nautilus). Disable other desktop icon providers first.\n\nClipboard access: Cut and Copy write selected file URIs. The desktop menu checks available formats. Only Paste reads the file list and sends it to Files. GD Frames keeps no clipboard history.",
+  "shell-version": [
+    "50"
+  ],
+  "version-name": "0.99",
+  "settings-schema": "org.gnome.shell.extensions.gdframes-integrated",
+  "url": "https://github.com/metisro/GD-Frames",
+  "donations": {
+    "kofi": "metisro"
+  }
+}

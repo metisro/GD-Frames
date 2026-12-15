@@ -1,0 +1,10 @@
+*.zip
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.log
+*.swp
+*~
+.vscode/
+.idea/

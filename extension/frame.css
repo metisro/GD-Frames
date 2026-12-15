@@ -1,0 +1,253 @@
+/*
+ * Per-frame variables carry alpha only in surface colors. The frame root never
+ * receives widget opacity, so text, controls, and borders remain opaque; icon
+ * opacity is scoped to the item Gtk.Image only.
+ */
+.gdf-frame {
+    background: var(--gdf-window-background, #232831);
+    color: var(--gdf-frame-text, #f0f3f8);
+    border: 1px solid var(--gdf-frame-border, #495463);
+    border-radius: 12px;
+}
+
+.gdf-frame.gdf-drop {
+    border-color: var(--gdf-accent, #9ac4ff);
+    background: var(--gdf-window-background, var(--gdf-drop-background, #2a384c));
+}
+
+.gdf-frame.gdf-tab-drop {
+    border-color: var(--gdf-tab-drop-accent, #b6e3a8);
+    background: var(--gdf-window-background, var(--gdf-tab-drop-background, #293b34));
+}
+
+.gdf-frame.gdf-drop .gdf-header,
+.gdf-frame.gdf-drop .gdf-tab-bar,
+.gdf-frame.gdf-drop .gdf-status,
+.gdf-frame.gdf-drop .gdf-item-scroll,
+.gdf-frame.gdf-drop .gdf-footer-surface {
+    background: var(--gdf-drop-background, #2a384c);
+}
+
+.gdf-frame.gdf-tab-drop .gdf-header,
+.gdf-frame.gdf-tab-drop .gdf-tab-bar,
+.gdf-frame.gdf-tab-drop .gdf-status,
+.gdf-frame.gdf-tab-drop .gdf-item-scroll,
+.gdf-frame.gdf-tab-drop .gdf-footer-surface {
+    background: var(--gdf-tab-drop-background, #293b34);
+}
+
+.gdf-frame button.flat {
+    color: inherit;
+}
+
+.gdf-frame button.flat:hover {
+    background: var(--gdf-button-hover-background, rgba(235, 244, 255, 0.13));
+}
+
+.gdf-header {
+    padding: 6px;
+    background: var(--gdf-header-background, transparent);
+    color: var(--gdf-header-text, #f0f3f8);
+    border-bottom: 1px solid var(--gdf-header-divider, rgba(235, 244, 255, 0.15));
+    font-weight: 700;
+}
+
+.gdf-header-menu > button {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    color: inherit;
+}
+
+.gdf-header-menu > button:hover {
+    background: var(--gdf-button-hover-background, rgba(235, 244, 255, 0.13));
+}
+
+.gdf-drag-handle {
+    color: var(--gdf-drag-handle-text, #a7b5c8);
+    font-size: 1.15em;
+    padding: 0 3px;
+}
+
+.gdf-tab-bar {
+    min-width: 0;
+    padding: 3px 8px;
+    background: var(--gdf-tab-background, transparent);
+    color: var(--gdf-tab-text, #f0f3f8);
+}
+
+.gdf-tab-button {
+    min-width: 0;
+    min-height: 40px;
+    padding: 3px 9px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    box-shadow: none;
+    color: var(--gdf-tab-text, #f0f3f8);
+    font-size: 1.15em;
+    font-weight: 600;
+}
+
+.gdf-tab-label {
+    min-width: 0;
+}
+
+.gdf-title-editor {
+    min-width: 0;
+    min-height: 0;
+    padding: 1px 3px;
+}
+
+.gdf-tab-bar .gdf-title-editor {
+    font-weight: 600;
+}
+
+.gdf-tab-button:checked {
+    background: var(--gdf-tab-selected-background, #342f35);
+    color: var(--gdf-tab-selected-text, #ffffff);
+}
+
+.gdf-tab-button:hover {
+    background: var(--gdf-button-hover-background, rgba(235, 244, 255, 0.13));
+}
+
+.gdf-tab-button:checked:hover {
+    background: var(--gdf-tab-selected-background, #342f35);
+}
+
+.gdf-tabs-compact .gdf-tab-button {
+    min-height: 24px;
+    padding: 1px 6px;
+    font-size: 0.85em;
+}
+
+.gdf-tab-drop-target {
+    outline: 2px solid var(--gdf-tab-drop-accent, #b6e3a8);
+    outline-offset: -2px;
+}
+
+.gdf-drop-indicator {
+    padding: 8px 12px;
+    color: var(--gdf-drop-hint-text, #f2ffe9);
+    background: var(--gdf-drop-hint-background, #31503a);
+    font-weight: 700;
+}
+
+.gdf-item-scroll {
+    background: var(--gdf-frame-background, #232831);
+}
+
+.gdf-items {
+    padding: 10px;
+    background: transparent;
+    color: var(--gdf-body-text, #f0f3f8);
+}
+
+.gdf-items .gdf-icon-tile {
+    padding: 8px 6px;
+    border-radius: 9px;
+}
+
+/* The tile already leaves room for the bottom resize edge. */
+.gdf-items.gdf-compact-bottom {
+    padding-bottom: 0;
+}
+
+.gdf-items.gdf-compact-bottom .gdf-icon-name {
+    min-height: 0;
+}
+
+.gdf-items .gdf-icon-tile:hover {
+    background: var(--gdf-item-hover-background, rgba(235, 244, 255, 0.13));
+}
+
+.gdf-items .gdf-icon-tile:selected {
+    background: var(--gdf-item-selected-background, #425f88);
+    color: var(--gdf-item-selected-text, #ffffff);
+}
+
+.gdf-items .gdf-icon-insert-before:dir(ltr),
+.gdf-items .gdf-icon-insert-after:dir(rtl) {
+    box-shadow: inset 2px 0 var(--gdf-accent, #9ac4ff);
+}
+
+.gdf-items .gdf-icon-insert-after:dir(ltr),
+.gdf-items .gdf-icon-insert-before:dir(rtl) {
+    box-shadow: inset -2px 0 var(--gdf-accent, #9ac4ff);
+}
+
+.gdf-icon-name {
+    color: var(--gdf-item-label-text, #f0f3f8);
+    font-size: 0.92em;
+    min-height: 2.5em;
+}
+
+.gdf-item-icon {
+    opacity: var(--gdf-icon-opacity, 1);
+}
+
+.gdf-footer-surface {
+    background: var(--gdf-frame-background, #232831);
+}
+
+.gdf-footer-controls {
+    background: transparent;
+}
+
+.gdf-footer-handle {
+    min-width: 26px;
+    min-height: 22px;
+    padding: 0;
+    margin: 0;
+    color: var(--gdf-footer-handle-text, #a7b5c8);
+    font-size: 1.35em;
+}
+
+.gdf-footer-handle.gdf-drag-handle {
+    padding: 0;
+    font-size: 1.35em;
+}
+
+.gdf-footer-settings > button {
+    min-width: 26px;
+    min-height: 22px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    color: inherit;
+}
+
+.gdf-footer-handle:hover {
+    background: var(--gdf-footer-handle-hover-background, rgba(235, 244, 255, 0.28));
+}
+
+.gdf-status {
+    padding: 2px 8px;
+    color: var(--gdf-status-text, #c4cfdd);
+    background: var(--gdf-frame-background, #232831);
+}
+
+.gdf-empty-hint {
+    margin: 6px 12px;
+    color: var(--gdf-body-text, #f0f3f8);
+    font-weight: 500;
+}
+
+.gdf-items .gdf-icon-tile:selected .gdf-icon-name {
+    color: var(--gdf-item-selected-text, #ffffff);
+}
+
+.gdf-frame .gdf-tab-button:focus-visible,
+.gdf-frame .gdf-icon-tile:focus-visible,
+.gdf-frame .gdf-header button:focus-visible,
+.gdf-frame .gdf-footer-settings > button:focus-visible {
+    outline: 2px solid var(--gdf-accent, #9ac4ff);
+    outline-offset: -2px;
+}
+
+.gdf-frame.gdf-drop .gdf-empty-hint,
+.gdf-frame.gdf-tab-drop .gdf-empty-hint {
+    opacity: 0;
+}
