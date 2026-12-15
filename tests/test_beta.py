@@ -1,4 +1,4 @@
-"""Offline checks for the packaged 0.99 suite. Never connect to a real session."""
+"""Offline checks for the packaged 1.0.0 suite. Never connect to a real session."""
 from hashlib import sha256
 import re
 import json
@@ -35,7 +35,7 @@ def reachable(sources, root):
 
 class Beta(unittest.TestCase):
     root = BASE
-    build = 99
+    version_name = "1.0.0"
 
     @property
     def package(self):
@@ -113,7 +113,7 @@ application.connect('shutdown', () => print('saved'));
             for name in entries:
                 self.assertEqual(bundle.read(name), (src / name).read_bytes(), name)
         meta = json.loads((self.ext / "metadata.json").read_text())
-        self.assertEqual((meta["uuid"], meta["version-name"]), (UUID, f"0.{self.build}"))
+        self.assertEqual((meta["uuid"], meta["version-name"]), (UUID, self.version_name))
         self.assertNotIn("version", meta)
         self.assertIn("clipboard", meta["description"].lower())
         self.assertIn("Desktop Icons NG", (self.ext / "NOTICE").read_text())
@@ -124,6 +124,15 @@ application.connect('shutdown', () => print('saved'));
                          "metadata::nautilus-icon-position", "metadata::nautilus-drop-position",
                          "gdFramesFilter", "install-ding-integration", "ding@rastersoft.com"):
                 self.assertNotIn(name, script.read_text(), script.name)
+
+    def test_stable_labels(self):
+        for name in ('settings-about.js', 'extension.js', 'app/preferences.js',
+                     'metadata.json', 'NOTICE', 'README.md'):
+            content = (self.ext / name).read_text()
+            self.assertNotRegex(content, r'(?i)release candidate|test release|private testing', name)
+            if name in ('extension.js', 'app/preferences.js', 'NOTICE'):
+                self.assertIn('GD Frames ' + self.version_name, content, name)
+                self.assertNotIn('GD Frames 0.99', content, name)
 
     def test_release_identity(self):
         meta = json.loads((self.ext / 'metadata.json').read_text())
@@ -136,7 +145,7 @@ application.connect('shutdown', () => print('saved'));
         old = 'gdframes-suite@gdframes.local'
         self.assertLess(guide.index(f'gnome-extensions disable {old}'),
                         guide.index(f'gnome-extensions enable {UUID}'))
-        for heading in ['## Install 0.99', '## Roll back to 0.95']:
+        for heading in ['## Install 1.0.0', '## Roll back to 0.99 or 0.95']:
             section = guide.split(heading)[1].split('\n## ')[0]
             self.assertIn(f'gnome-extensions install --force {self.package.name}', section)
         rollback = guide.split('## Roll back to 0.92')[1]
@@ -151,7 +160,7 @@ application.connect('shutdown', () => print('saved'));
         path = destination / 'extension/metadata.json'
         metadata = json.loads(path.read_text())
         for change in ({'uuid': 'gdframes-suite@gdframes.local'}, {'version': 95},
-                       {'version-name': '0.92'}, {'url': ''}):
+                       {'version-name': '0.92'}, {'version-name': '0.99'}, {'url': ''}):
             with self.subTest(change=change):
                 path.write_text(json.dumps(metadata | change))
                 result = subprocess.run([sys.executable, '-B', builder], env=self.env,
@@ -279,7 +288,7 @@ application.connect('shutdown', () => print('saved'));
         source = (self.ext / 'extension.js').read_text()
         self.assertEqual(source.count('St.Clipboard.get_default()'), 1)
         self.assertIn('St.Clipboard.get_default().set_content(', source)
-        self.assertIn(f'0.{self.build}', (self.ext / 'README.md').read_text())
+        self.assertIn(self.version_name, (self.ext / 'README.md').read_text())
 
     def test_module_boot(self):
         self.env['GDF_DESKTOP_KEY'] = 'test'

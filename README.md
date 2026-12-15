@@ -4,9 +4,9 @@ Group desktop items into movable, resizable D-Frames on **Ubuntu 26.04 with GNOM
 
 ![An organized Ubuntu desktop with tabbed folders, an archive group and a collapsed D-Frame](docs/screenshots/desktop.png)
 
-**0.99 · Release candidate for Ubuntu 26.04.** See the [user guide](extension/README.md) for installation and rollback. This package includes a desktop icon provider adapted from Desktop Icons NG (DING). Run only one provider at a time. Back up your settings and stored files before upgrading.
+**GD Frames 1.0.0 for Ubuntu 26.04.** See the [user guide](extension/README.md) for installation and rollback. This package includes a desktop icon provider adapted from Desktop Icons NG (DING). Run only one provider at a time. Back up your settings and stored files before upgrading.
 
-**Upgrading from 0.95?** Keep the old ZIP separately. Both builds use the same name and ID. Follow the [upgrade instructions](extension/README.md#upgrading-from-095).
+**Upgrading from 0.99 or 0.95?** Keep the old ZIP separately. These builds use the same name and ID. Follow the [upgrade instructions](extension/README.md#upgrading-from-099-or-095).
 
 **Coming from 0.92?** Disable `gdframes-suite@gdframes.local` first. The new ID is `gdframes@metisro.github.io`. Keep the old copy disabled for rollback. Both versions use your existing layout and settings.
 
@@ -59,7 +59,7 @@ Collapse a group to free up space. Use the chevron to reopen it.
 
 - [Wayland test checklist](docs/testing.md) covers upgrades, drag and drop, recovery and memory measurements.
 - [Development guide](CONTRIBUTING.md) explains the architecture, offline checks and review process.
-- [Change log](CHANGELOG.md) records the current candidate and its baseline.
+- [Change log](CHANGELOG.md) records the release history.
 
 ## License and credits
 

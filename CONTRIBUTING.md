@@ -1,6 +1,6 @@
 # Contributing to GD Frames
 
-During beta preparation, focus on reproducible bugs, accessibility, compatibility and documentation. Use disposable files for interaction tests. Keep personal paths, clipboard contents and configuration files out of reports.
+Focus on reproducible bugs, accessibility, compatibility and documentation. Use disposable files for interaction tests. Keep personal paths, clipboard contents and configuration files out of reports.
 
 ## Local checks
 
@@ -28,9 +28,9 @@ Keep GTK outside Shell. Check both ends of any D-Bus or drag change and preserve
 
 ## Review before distribution
 
-Run `shexli gdframes@metisro.github.io.shell-extension.zip` in an environment with Shexli installed. The 0.99 scan returned zero errors and two findings.
+Run `shexli gdframes@metisro.github.io.shell-extension.zip` in an environment with Shexli installed. The 1.0.0 scan returned zero errors and two findings.
 
 - **EGO-A-005** requires manual review. Shell writes selected file URIs on Cut and Copy. Review the clipboard disclosure in metadata and the [user guide](extension/README.md#clipboard-and-file-actions) alongside the clipboard tests.
 - **EGO-P-007** flags renderer modules outside the two Shell import graphs. Shell launches two GJS programs. The process-boundary test walks all four entry points, including the desktop's GJS imports. Check the actual helper launches when reviewing the warning.
 
-Complete the [Wayland checklist](docs/testing.md), verify a clean checkout in hosted CI and confirm the project and issue links are publicly accessible before announcing a release. Keep GNOME submission separate from beta testing.
+Complete the [Wayland checklist](docs/testing.md), verify a clean checkout in hosted CI and confirm the project and issue links are publicly accessible before announcing a release. Keep GNOME submission separate from GitHub publication.

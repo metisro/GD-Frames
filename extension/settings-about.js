@@ -12,7 +12,7 @@ export function buildAboutPage({parentWindow, openPage}) {
     const directory = Gio.File.new_for_uri(import.meta.url).get_parent();
     const [, bytes] = directory.get_child('metadata.json').load_contents(null);
     const metadata = JSON.parse(new TextDecoder().decode(bytes));
-    page.append(new Gtk.Label({label: `Version ${metadata['version-name']} · Release Candidate`, xalign: 0}));
+    page.append(new Gtk.Label({label: `Version ${metadata['version-name']}`, xalign: 0}));
     page.append(new Gtk.Label({
         label: `GNOME Shell ${metadata['shell-version'].join(', ')} on Ubuntu 26.04 (Wayland)`,
         xalign: 0, wrap: true, css_classes: ['dim-label'],

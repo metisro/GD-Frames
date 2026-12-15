@@ -1,5 +1,5 @@
 ---
-name: Beta test results
+name: Desktop test results
 about: Record results from the Wayland checklist
 ---
 ## Environment

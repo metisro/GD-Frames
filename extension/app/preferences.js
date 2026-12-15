@@ -1,4 +1,4 @@
-// Modified by GD Frames on 2026-12-15 for 0.99. See NOTICE.
+// Modified by GD Frames on 2026-12-15 for 1.0.0. See NOTICE.
 /* DING: Desktop Icons New Generation for GNOME Shell
  *
  * Copyright (C) 2019 Sergio Costas (rastersoft@gmail.com)
@@ -102,7 +102,7 @@ function showPreferences() {
     prefsWindow.connect('destroy', () => {
         prefsWindow = null;
     });
-    prefsWindow.set_title('GD Frames 0.99 — ' + _('Desktop Icons Settings'));
+    prefsWindow.set_title('GD Frames 1.0.0 — ' + _('Desktop Icons Settings'));
     DesktopIconsUtil.windowHidePagerTaskbarModal(prefsWindow, true);
     let frame = PrefsWindow.preferencesFrame(Gtk, desktopSettings, nautilusSettings, gtkSettings);
     prefsWindow.add(frame);

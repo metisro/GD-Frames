@@ -4,7 +4,7 @@ Record the build, Ubuntu version, monitor layout, scale and previous desktop pro
 
 ## Installation and recovery
 
-Follow the [user guide](../extension/README.md). Check a fresh installation and an upgrade from 0.95 separately. Compare the saved layout, URI spelling, tab order, appearance and files after login. Confirm rollback to 0.95, uninstall and recovery of the original provider. Keep backups outside the checkout.
+Follow the [user guide](../extension/README.md). Check a fresh installation and an upgrade from 0.99 separately. Compare the saved layout, URI spelling, tab order, appearance and files after login. Confirm rollback to 0.99, uninstall and recovery of the original provider. Keep backups outside the checkout.
 
 ## Desktop interactions
 
@@ -15,7 +15,7 @@ Use disposable items. Do not rename or delete your existing grouped files while 
 3. Drag an additional desktop item into the D-Frame. Drag it back onto empty wallpaper. Check the original location, the drop position and the absence of a duplicate. Repeat with Escape during the drag. Check selection clears between the desktop and D-Frames.
 4. Right-click a grouped test file. Check its menu, including Properties. Test rename on a disposable item. Check ordinary wallpaper operations, multi-selection and Delete to Trash using disposable items only.
 5. Drag the ⣿ handle onto another D-Frame, then switch tabs, Shift-drag to reorder and drag a tab onto empty wallpaper to detach it. Check item order, resizing, collapse, group appearance and positions after signing out and in.
-6. Right-click the wallpaper. **Desktop Icons Settings** opens desktop icon controls. **GD Frames Settings** opens the D-Frame settings. Try the extension preferences gear as well. Check that icon size and link emblems agree across both views and About shows 0.99.
+6. Right-click the wallpaper. **Desktop Icons Settings** opens desktop icon controls. **GD Frames Settings** opens the D-Frame settings. Try the extension preferences gear as well. Check that icon size and link emblems agree across both views and About shows 1.0.0.
 7. Test suspend and resume, workspace switches, monitor changes, scaling and slow links. Check that the frames and desktop return once each.
 8. In Files, create two disposable files in a temporary folder. Copy them and use **Paste** on the wallpaper. Check names with spaces and non-ASCII characters. Use the desktop **Cut** menu and paste back into a different folder in Files. Try Copy from a D-Frame as well. Text alone should leave wallpaper Paste disabled. With desktop icons focused, check Ctrl+X, Ctrl+C and Ctrl+V leave the files and clipboard alone.
 9. Check image thumbnails and a broken image, then add a valid image and make sure it still gets a thumbnail. Older libraries without asynchronous thumbnail generation use existing cached previews or the file icon. Check that opening and closing menus repeatedly and disabling the extension during a pending preview do not leave duplicate windows.
@@ -31,7 +31,7 @@ Use disposable items. Do not rename or delete your existing grouped files while 
 
 ## Reused icons and menus
 
-Repeat the 0.95 workload with the same images and thumbnail settings. Check the header and footer gears and right-click menu after switching. Open each item and confirm the right file launches. Reset the thumbnail override to global and verify the image changes back. Verify Remove tab, layout and appearance choices for the current tab. Switch between tabs of different sizes, including an empty one. Confirm a reused tile has the correct label, tooltip, thumbnail and context menu. Test drag and keyboard actions with disposable files.
+Repeat the 0.99 workload with the same images and thumbnail settings. Check the header and footer gears and right-click menu after switching. Open each item and confirm the right file launches. Reset the thumbnail override to global and verify the image changes back. Verify Remove tab, layout and appearance choices for the current tab. Switch between tabs of different sizes, including an empty one. Confirm a reused tile has the correct label, tooltip, thumbnail and context menu. Test drag and keyboard actions with disposable files.
 
 ### Measuring memory
 
@@ -39,7 +39,7 @@ Try 30 switches between the same two image tabs, wait one minute and record each
 
 ## Performance checks
 
-Compare the same layout on 0.95 and 0.99. Record the time from enabling to usable desktop icons and D-Frames. In System Monitor watch CPU and resident memory for both GD Frames GJS processes after a minute idle, after switching tabs 30 times, and after another idle minute. Look for sustained CPU use or memory that keeps climbing across repeated cycles.
+Compare the same layout on 0.99 and 1.0.0. Record the time from enabling to usable desktop icons and D-Frames. In System Monitor watch CPU and resident memory for both GD Frames GJS processes after a minute idle, after switching tabs 30 times, and after another idle minute. Look for sustained CPU use or memory that keeps climbing across repeated cycles.
 
 Try a large selection during a desktop redraw. Check tab switching with more than 32 local images, then suspend and resume. If OneDrive is naturally unavailable, check local icons still load and linked artwork recovers when the mount returns. Do not disconnect a working mount for this test.
 
@@ -49,10 +49,10 @@ The offline scale test measures JavaScript processing with substitute windows, m
 
 After warm-up, open and close Settings ten times, wait one minute and record both PIDs and resident memory. Repeat twice, then repeat with Customize. Keep the same tabs and images. Compare the same process across rounds using the command line in System Monitor to distinguish frame.js from app/ding.js. Restart the measurement if either PID changes. Report continued growth with the sequence of readings.
 
-See the [0.99 Appearance test](appearance.md) for separate menu and window measurements.
+See the [1.0.0 Appearance test](appearance.md) for separate menu and window measurements.
 
 ## About page
 
-Open Settings → About and confirm version 0.99, credits, Getting Started and the local guide. Check that the coffee icon and support link are readable in light and dark themes. Opening About should leave the browser closed. Focus the link with Tab and press Enter. Check the browser opens https://ko-fi.com/metisro. Repeat with a click. No payment is needed.
+Open Settings → About and confirm version 1.0.0, credits, Getting Started and the local guide. Check that the coffee icon and support link are readable in light and dark themes. Opening About should leave the browser closed. Focus the link with Tab and press Enter. Check the browser opens https://ko-fi.com/metisro. Repeat with a click. No payment is needed.
 
-For 0.99, verify the project and issue links by mouse and keyboard. During private testing use an authorized GitHub account. Verify public access separately before publishing. Check that the release appears as GD Frames and the disabled 0.92 installation remains available. Only one provider should own the desktop after sign-in and after rollback.
+For 1.0.0, verify the project and issue links by mouse and keyboard. Check both pages in a signed-out browser as well. Check that the release appears as GD Frames and the disabled 0.92 installation remains available. Only one provider should own the desktop after sign-in and after rollback.

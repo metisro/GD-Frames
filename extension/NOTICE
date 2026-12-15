@@ -1,7 +1,7 @@
-GD Frames 0.99 — Desktop and D-Frames
+GD Frames 1.0.0 — Desktop and D-Frames
 Modified by the GD Frames contributors on 2026-12-13, 2026-12-14 and 2026-12-15
 
-This test release is distributed under the GNU General Public License,
+This release is distributed under the GNU General Public License,
 version 3 only (GPL-3.0-only). See COPYING. It comes without warranty.
 The package includes the editable source of the extension and renderer.
 Build instructions and tests accompany the source distribution.

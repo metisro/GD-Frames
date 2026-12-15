@@ -16,7 +16,7 @@ OUTPUT = ROOT / f"{UUID}.shell-extension.zip"
 
 def build():
     meta = json.loads((SOURCE / "metadata.json").read_text())
-    if ("version" in meta or meta["version-name"] != "0.99" or meta["uuid"] != UUID
+    if ("version" in meta or meta["version-name"] != "1.0.0" or meta["uuid"] != UUID
             or meta["settings-schema"] != SCHEMA or meta["shell-version"] != ["50"]
             or meta.get("url") != "https://github.com/metisro/GD-Frames"
             or meta.get("donations") != {"kofi": "metisro"}):

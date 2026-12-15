@@ -1,13 +1,28 @@
-# GD Frames 0.99 · Release candidate
+# GD Frames 1.0.0
 
-Organize desktop items in movable, tabbed D-Frames while keeping files at their original paths. This candidate targets Ubuntu 26.04 with GNOME Shell 50, Wayland and Files (Nautilus). It includes an adapted Desktop Icons NG desktop.
+Group related desktop items without moving the files. Drag a folder or file back to the wallpaper to take it out of a D-Frame. Combine frames into tabs, rearrange them with Shift-drag, or collapse a group to its title bar.
 
-Compared with 0.95, normal shutdown gives the frame helper a chance to persist recent appearance edits. The release includes updated [upgrade and rollback instructions](../extension/README.md), [screenshots](../README.md#screenshots) and [review notes](review.md).
+## Getting started
 
-Keep your 0.95 ZIP in a separate folder. Disable other desktop icon providers before enabling GD Frames. Back up your settings and stored files. The source archive includes build tools and tests. Install only the extension ZIP.
+1. Use Ubuntu 26.04, GNOME Shell 50 on Wayland and Files (Nautilus). GD Frames includes an adapted Desktop Icons NG desktop. Disable other desktop icon providers first.
+2. Keep any earlier extension ZIP in a separate folder. Back up your settings and stored files. Follow the [installation and rollback guide](https://github.com/metisro/GD-Frames/blob/v1.0.0/extension/README.md).
+3. Install the **gdframes@metisro.github.io.shell-extension.zip** asset. GitHub's source archives are for developers.
+4. Right-click the wallpaper and choose **New D-Frame**, or select several desktop items and choose **Create D-Frame**.
 
-| Package | SHA-256 |
-| --- | --- |
-| gdframes@metisro.github.io.shell-extension.zip | `eaeed00f33767f5fcbd477573bb44a57d0fbe012ee29208e304fc430197e3d82` |
+## Upgrading from 0.99
 
-Please report issues with your session type, display scaling and steps to reproduce. Remove personal data from logs and screenshots. This candidate is pending live verification and GNOME review.
+The extension ID and saved layout format stay the same. No migration is needed. The version labels now show 1.0.0. The desktop and frame behavior match the accepted 0.99 build.
+
+## Privacy and support
+
+Grouping leaves files at their existing paths. Rename and Trash affect real files. Cut and Copy write file URIs to the clipboard. The desktop menu checks formats and Paste requests the file list. GD Frames keeps no clipboard history. D-Frame image previews are optional and off by default.
+
+[Report issues](https://github.com/metisro/GD-Frames/issues) with your GNOME version, display scaling and steps to reproduce. Remove personal data from logs and screenshots.
+
+## Verify the extension ZIP
+
+Run this command in the download directory to check the file.
+
+```bash
+echo '620dccfadee354bd6c2bacaf81160b3b0859da582725623ddb8f086ec0bd8983  gdframes@metisro.github.io.shell-extension.zip' | sha256sum --check
+```

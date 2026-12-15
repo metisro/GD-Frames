@@ -1,5 +1,13 @@
 # Change log
 
+## 1.0.0 · First stable build
+
+- Group desktop files in movable, resizable D-Frames without changing their paths.
+- Combine groups as tabs, reorder or detach them, and collapse groups to their title bars.
+- Choose global or per-group appearance, including optional local image previews.
+- Use the integrated Desktop Icons NG desktop on Ubuntu 26.04 with GNOME 50 Wayland.
+- Upgrades from 0.99 keep the same UUID, configuration, file locations and layout format. The only changes to executable code since 0.99 are version labels.
+
 ## 0.99 · Release candidate
 
 - Give the D-Frame helper a chance to save pending Appearance edits when disabled or suspended.

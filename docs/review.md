@@ -4,7 +4,7 @@
 
 ## Scope and decision
 
-The 0.95 tester reported 12 successful acceptance checks. This review compared that baseline with the 0.99 build, inspected the boundaries below and exercised the packaged code offline. The source is ready for candidate testing. Hold the stable release until the [release checklist](release.md) is complete. This is a maintainer review with simulated Shell and desktop services. It does not certify the live Wayland session.
+The 0.95 tester reported 12 successful acceptance checks. This review compared that baseline with the 0.99 build, inspected the boundaries below and exercised the packaged code offline. See the [release checklist](release.md) for publication checks. This is a maintainer review with simulated Shell and desktop services. It does not certify the live Wayland session.
 
 ## Finding addressed
 
@@ -26,10 +26,17 @@ On normal close the controller now sends SIGTERM. The frame helper handles it in
 
 The 33 candidate checks passed. Shexli reported zero errors, one warning and one manual review. The two findings above remain visible. Inspect [GNOME review guidance](https://gjs.guide/extensions/review-guidelines/review-guidelines.html) before submission.
 
-## Outstanding desktop checks
+## Baseline desktop test plan
 
 1. On a disposable account install, sign in, disable, uninstall and restore the original provider.
 2. Upgrade from 0.95 and roll back using separate ZIP directories. Keep 0.92 disabled.
 3. Adjust group transparency and immediately disable GD Frames. Re-enable, confirm one desktop and check the saved value. Repeat with global transparency and suspend. Check that the old helper exits and no duplicate process remains.
 4. Repeat [functional checks](testing.md), including thumbnails, clipboard actions, mixed scaling, reconnecting a monitor and recovery when an unavailable mount returns. Record unavailable hardware as untested.
 5. Confirm hosted CI, download the artifact and compare its digest. Check signed-out access to the project and issue tracker before announcing a release.
+
+
+## 1.0.0 verification
+
+The tester reported eight passes on 0.99, including global and group persistence after immediate disable, suspend and resume, fresh installation and restoration of the original provider. Scaling and unavailable mounts passed where tested. A hung helper was not separately tested.
+
+The 1.0.0 extension changes version text in metadata, Shell messages, Desktop Icons Settings and About. The packaged guide and notice were updated. Other files retain their 0.99 contents. The offline suite now includes a check for obsolete labels. All 34 tests passed. Shexli returned EGO-A-005 and EGO-P-007 with zero errors. These findings still require review. Desktop results from 0.99 do not establish live acceptance of 1.0.0.

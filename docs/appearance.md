@@ -1,10 +1,10 @@
-# 0.99 · Appearance memory check
+# 1.0.0 · Appearance memory check
 
 The same-frame 0.90 run grew from 44.9 to 71.4 MB in the second GJS process. Its role was unconfirmed. Compare the same workload with unchanged PIDs before drawing conclusions.
 
 ## Installed extension
 
-Use the [upgrade and rollback guide](../extension/README.md). Retain the 0.95 ZIP separately. Run the following in a terminal after startup and at each checkpoint. It prints PID, resident KiB and the helper script for matching processes.
+Use the [upgrade and rollback guide](../extension/README.md). Retain the 0.99 ZIP separately. Run the following in a terminal after startup and at each checkpoint. It prints PID, resident KiB and the helper script for matching processes.
 
 ```bash
 ps -u "$USER" -o pid=,rss=,args= | awk '$3 ~ /gjs$/ && $4 == "-m" && $5 ~ /gdframes@metisro[.]github[.]io\/(app\/ding|frame)[.]js$/ {print $1, $2, $5}'
@@ -16,7 +16,7 @@ ps -u "$USER" -o pid=,rss=,args= | awk '$3 ~ /gjs$/ && $4 == "-m" && $5 ~ /gdfra
 
 ## Optional standalone GTK benchmark
 
-From the extracted 0.99 source root in a Wayland terminal run
+From the extracted 1.0.0 source root in a Wayland terminal run
 
 ```bash
 python3 -B tests/measure.py

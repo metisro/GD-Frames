@@ -276,8 +276,8 @@ export default class IntegratedDesktop extends Extension {
             return;
         if (this._failure !== message) {
             this._failure = message;
-            console.warn('GD Frames 0.99: ' + message);
-            Main.notify('GD Frames 0.99 will retry', message);
+            console.warn('GD Frames 1.0.0: ' + message);
+            Main.notify('GD Frames 1.0.0 will retry', message);
         }
         this._retry = GLib.timeout_add(GLib.PRIORITY_DEFAULT, this._delay, () => {
             this._retry = 0;

@@ -29,7 +29,7 @@ check(links.every(row => !row.clicked && !row['activate-link']), 'Use native GTK
 check(link.uri === 'https://ko-fi.com/metisro', 'Unexpected support address');
 check(link.label.includes('☕') && link.label.includes('Ko-fi'), 'Missing coffee cup or Ko-fi label');
 check(link.accessible === 'Support GD Frames on Ko-fi', 'Missing accessible name');
-check(rows.some(row => row.label === 'Version 0.99 · Release Candidate'), 'Incorrect build label');
+check(rows.some(row => row.label === 'Version 1.0.0'), 'Incorrect build label');
 check(rows.some(row => row.label?.includes('Desktop Icons NG')), 'Missing credits');
 check(rows.some(row => row.label === 'Open the GD Frames guide' && row.clicked), 'Missing guide');
 rows.find(row => row.label === 'Getting Started').clicked();
