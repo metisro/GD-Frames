@@ -6,7 +6,7 @@ The extension targets Ubuntu 26.04, GNOME Shell 50 and Wayland. Its UUID is `gdf
 
 - The [0.99 GitHub Actions run](https://github.com/metisro/GD-Frames/actions/runs/49618892873) passed 33 tests. The tester reported eight desktop checks passed on 0.99, including persistence on rapid disable, fresh installation and provider recovery.
 - 1.0.0 keeps the same runtime behavior. The [review](review.md) covers the baseline and the version-only changes. See the [release notes](notes.md) for the expected extension checksum.
-- The six approved [screenshots](../README.md#screenshots) show the 0.99 desktop. They contain no displayed version number.
+- The five approved [screenshots](../README.md#screenshots) show the 0.99 desktop. They contain no displayed version number.
 
 ## Before publishing
 
