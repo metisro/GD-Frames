@@ -30,13 +30,6 @@ Cut and Copy write file URIs to the clipboard. The wallpaper menu checks availab
 
 ## Screenshots
 
-<details>
-<summary>Before grouping the same desktop items</summary>
-
-![Desktop files and folders arranged directly on the wallpaper](docs/screenshots/before.png)
-
-</details>
-
 Switch between Projects, Apps and Mix in the same D-Frame.
 
 ![Projects tab with two rows of folders](docs/screenshots/tabs.png)
